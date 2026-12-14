@@ -538,19 +538,27 @@ def footer():
 def link_buttons():
     for old in OUT.glob("link-*.svg"):
         old.unlink()
-    for label, _url in LINKS:
+    buttons = [(label, f"link-{label.lower()}", "out") for label, _url in LINKS]
+    buttons.append(("BACK TO TOP", "back-to-top", "up"))
+    for label, fname, arrow in buttons:
         w = 64 + len(label) * 9 + 40
         h = 42
+        if arrow == "up":
+            icon = (f'<g class="u"><path d="M {w - 24} {h / 2 + 7} L {w - 24} {h / 2 - 7} M {w - 30} {h / 2 - 1} '
+                    f'L {w - 24} {h / 2 - 7} L {w - 18} {h / 2 - 1}"/></g>')
+        else:
+            icon = (f'<path d="M {w - 30} {h / 2 + 6} L {w - 18} {h / 2 - 6} M {w - 27} {h / 2 - 6} '
+                    f'L {w - 18} {h / 2 - 6} L {w - 18} {h / 2 + 3}"/>')
         body = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
 <title>{esc(label.title())}</title>
-<style>.d{{animation:d 2s ease-in-out infinite}}@keyframes d{{50%{{opacity:.25}}}}</style>
+<style>.d{{animation:d 2s ease-in-out infinite}}@keyframes d{{50%{{opacity:.25}}}}
+.u{{animation:u 1.6s ease-in-out infinite}}@keyframes u{{50%{{transform:translateY(-3px)}}}}</style>
 <rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="8" fill="#05050d" stroke="#8fd8ff" stroke-opacity=".55" stroke-width="1.5"/>
 <circle cx="20" cy="{h / 2}" r="3.5" fill="#8fd8ff" class="d"/>
 <text x="34" y="{h / 2 + 5}" font-family="{MONO}" font-size="14" letter-spacing="2" fill="#ffffff">{esc(label)}</text>
-<path d="M {w - 30} {h / 2 + 6} L {w - 18} {h / 2 - 6} M {w - 27} {h / 2 - 6} L {w - 18} {h / 2 - 6} L {w - 18} {h / 2 + 3}"
-      fill="none" stroke="#f0c987" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#f0c987" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icon}</g>
 </svg>"""
-        (OUT / f"link-{label.lower()}.svg").write_text(body, encoding="utf-8")
+        (OUT / f"{fname}.svg").write_text(body, encoding="utf-8")
 
 
 if __name__ == "__main__":
