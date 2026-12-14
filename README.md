@@ -1,3 +1,5 @@
+<a name="readme-top"></a>
+
 <p align="center">
   <img src="assets/header.svg" width="100%" alt="Benjamin, Systems Engineering student" />
 </p>
@@ -26,4 +28,8 @@
 
 <p align="center">
   <img src="assets/footer.svg" width="100%" alt="“For small creatures such as we the vastness is bearable only through love.” Carl Sagan, Contact" />
+</p>
+
+<p align="center">
+  <a href="#readme-top"><img src="assets/back-to-top.svg" height="42" alt="Back to top" /></a>
 </p>
